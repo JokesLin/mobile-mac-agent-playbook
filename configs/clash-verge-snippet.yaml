@@ -1,0 +1,61 @@
+# Clash Verge Rev (verge-mihomo) 覆写 / Merge 参考片段
+# 作用：避免 TUN 模式劫持 Tailscale 与 Cloudflare Tunnel，且不暴露局域网代理端口。
+# 使用方式：合并到 Clash Verge 的全局 Merge / 覆写配置中，勿直接覆盖包含订阅节点的配置文件。
+# 注意：本文件不含任何节点、订阅或真实校园网/内网地址。
+
+allow-lan: false
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: true
+  skip-domain:
+    - +.push.apple.com
+    - +.argotunnel.com
+    - +.cftunnel.com
+
+dns:
+  enable: true
+  ipv6: false
+  # 若 fake-ip 与内网/组网客户端冲突，可改测 redir-host
+  enhanced-mode: fake-ip
+  respect-rules: true
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.arpa'
+    - '+.stun.*.*'
+    - '+.stun.*.*.*'
+    - '+.stun.*.*.*.*'
+    - '+.ts.net'
+    - '+.tailscale.com'
+    - '+.tailscale.io'
+    - '+.argotunnel.com'
+    - '+.cftunnel.com'
+    - '+.trycloudflare.com'
+
+tun:
+  enable: true
+  auto-detect-interface: true
+  auto-route: true
+  strict-route: true
+  stack: mixed
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+  route-exclude-address:
+    - 100.64.0.0/10        # Tailscale / CGNAT 网段，防止被 64/2 吞入 Clash TUN
+    - fd7a:115c:a1e0::/48  # Tailscale IPv6 网段
+    # - 10.0.0.0/8         # 按需替换为你的校园网或内网网段
+
+# 将以下规则置于 rules 顶部（注意 IP-CIDR 保留 no-resolve）
+rules:
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - DOMAIN-SUFFIX,tailscale.io,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
