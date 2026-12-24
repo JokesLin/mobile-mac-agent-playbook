@@ -82,13 +82,6 @@ flowchart LR
 
 ---
 
-## 待补素材（公开前可选）
-
-转为 Public 前，可在 `assets/` 目录补充 2～3 张**已完成隐私打码**的截图：
-- `assets/mobile-t3-demo.png`：手机端 T3 Code 派发演示任务的界面（新建干净演示目录，隐藏个人路径与会话列表）
-- `assets/pmset-assertions.png`：`keepawake.sh status` 实测输出截图
-- `assets/clash-routing-check.png`：排除路由前后的 `netstat -rn -f inet` 对比（打码真实局域网与校园网 IP）
-
 ## License
 
 [MIT](./LICENSE) © 2026 JokesLin
